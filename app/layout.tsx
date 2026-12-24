@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Toaster } from 'sonner'
 import { Shell } from '@/components/fitness/shell'
-import { storageKey } from '@/components/fitness/model'
 import './styles.css'
 
 export const metadata: Metadata={
@@ -13,16 +12,13 @@ export const viewport: Viewport={
  width:'device-width',
  initialScale:1,
  viewportFit:'cover',
- themeColor:'#fffcf6'
+ themeColor:'#f7f7f5'
 }
-// 有本地进度时，先隐藏服务端渲染的初始进度，等 Shell 读完存档再显示，避免数字跳变。
-const restore=`try{if(localStorage.getItem('${storageKey}'))document.documentElement.dataset.restoring=''}catch(e){}`
 export default function Layout({children}:{children:React.ReactNode}){
- return <html lang="zh-CN" suppressHydrationWarning>
+ return <html lang="zh-CN">
   <head>
-   <link rel="preload" as="image" href="/energy.webp" type="image/webp"/>
-   <script dangerouslySetInnerHTML={{__html:restore}}/>
+   <link rel="preload" as="font" href="/kuaile.woff2" type="font/woff2" crossOrigin="anonymous"/>
   </head>
-  <body><Shell>{children}</Shell><Toaster position="top-center" richColors/></body>
+  <body><Shell>{children}</Shell><Toaster position="top-center"/></body>
  </html>
 }

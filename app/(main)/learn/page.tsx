@@ -1,5 +1,5 @@
 import type {Metadata} from 'next'
-import TrainingMap from '@/components/fitness/map'
+import {Home} from '@/components/fitness/home'
 
-export const metadata:Metadata={title:'训练地图'}
-export default function Page(){return <TrainingMap/>}
+export const metadata:Metadata={title:'今天'}
+export default function Page(){return <Home/>}

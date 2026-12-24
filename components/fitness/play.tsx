@@ -1,6 +1,21 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {Energy,Twinkle} from './energy'
+import {fmt} from './model'
+
+export const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+/** 数字从 0 滚动到目标值。 */
+export function Count({to,on=true}:{to:number,on?:boolean}){
+ const [v,setV]=useState(on?0:to)
+ useEffect(()=>{
+  if(!on||calm()){setV(to);return}
+  let id=0;const t0=performance.now()
+  const step=(t:number)=>{const k=Math.min(1,Math.max(0,(t-t0)/900));setV(to*(1-Math.pow(1-k,3)));if(k<1)id=requestAnimationFrame(step)}
+  id=requestAnimationFrame(step)
+  return ()=>cancelAnimationFrame(id)
+ },[to,on])
+ return <>{fmt(v===to||to%1?v:Math.round(v))}</>
+}
 
 // A short ballistic fan of paper flecks. Only mount it on interaction.
 export function Pop({large=false}:{large?:boolean}){
@@ -12,7 +27,7 @@ export function Pop({large=false}:{large?:boolean}){
   const range=large?Math.min(340,innerWidth*.45):Math.min(92,innerWidth*.19)
   const all=Array.from({length:n},(_,i)=>{
    const chip=document.createElement('i')
-   const color=['#ffb925','#fa613d','#6bc58b','#5799e1','#ffda65'][i%5]
+   const color=['#ffb52b','#161616','#ffffff','#ffb52b','#ffd98a'][i%5]
    chip.style.backgroundColor=color
    if(i%3===0)chip.style.borderRadius='50%'
    el.appendChild(chip)
@@ -42,28 +57,16 @@ function useTap(duration:number){
  return {hit,on,fire:()=>{setHit(i=>i+1);setOn(true)}}
 }
 
-export function Buddy({finished,remaining}:{finished:boolean,remaining:number}){
- const {hit,on,fire}=useTap(1750)
- const lines=[finished?'六关打通啦！':remaining>0?'这周还差 '+remaining+' 次！':'本周目标达成！','你来练，我来数！','我先歇一小会儿…']
- const mode=(hit+2)%3
- return <button className="buddy" aria-label="听听能量团怎么说" onClick={fire}>
-  <span key={hit} className={'heroSprite '+(on?'trick'+mode:'')}>
-   <Energy pose={on?(['ready','burst','rest'] as const)[mode]:finished?'rest':'ready'}/>
-   {on&&mode!==2&&<Pop/>}
-  </span>
-  <Twinkle/><Twinkle/>
-  {on&&<span key={'say'+hit} className="quip" role="status">{lines[mode]}</span>}
- </button>
-}
-
-export function TrailPlay({sleepy=false}:{sleepy?:boolean}){
- const {hit,on,fire}=useTap(sleepy?1400:920)
- return <button className={'playful '+(sleepy?'trailRest':'trailBurst')} aria-label={sleepy?'叫醒绿色能量团':'让红色能量团跳一跳'} onClick={fire}>
-  {sleepy&&!on&&<span aria-hidden className="snooze"><i>z</i><i>z</i></span>}
-  <span key={hit} className={on?(sleepy?'wakeUp':'hopSpin'):'still'}>
-   <Energy pose={sleepy?(on?'ready':'rest'):'burst'}/>
-  </span>
-  {on&&<span key={'call'+hit} className="miniCall">{sleepy?'我醒着呢！':'第 '+hit+' 跳！'}</span>}
+/** 首页角色：没练时打瞌睡，练完庆祝，点一下会回应。 */
+export function Buddy({mood,lines,level,watching=false}:{mood:'sleepy'|'ready'|'proud',lines:string[],/** 肚子里的能量，0–1 */ level:number,watching?:boolean}){
+ const {hit,on,fire}=useTap(1900)
+ const pose=mood==='sleepy'?'rest':mood==='proud'?'burst':'ready'
+ return <button className={'buddy '+mood} aria-label="听听能量团怎么说" onClick={fire}>
+  <span key={hit} className={'buddyBody'+(on?' hop':'')}><Energy pose={on&&mood==='sleepy'?'ready':pose} level={level}/>{on&&<Pop/>}</span>
+  {watching&&<span aria-hidden className="finder"><i/><i/><i/><i/><b/></span>}
+  {mood==='sleepy'&&!on&&<span aria-hidden className="snooze"><i>z</i><i>z</i></span>}
+  {mood==='proud'&&<><Twinkle/><Twinkle/></>}
+  {on&&<span key={'say'+hit} className="quip" role="status">{lines[(hit-1)%lines.length]}</span>}
  </button>
 }
 

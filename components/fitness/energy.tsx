@@ -1,45 +1,62 @@
-import {useId} from 'react'
+import {CSSProperties,ReactNode,useId} from 'react'
 
-// All poses share the approved, unmodified character sheet. The viewBox and
-// silhouette of each sprite are in the sheet's 1774 × 887 coordinate space.
-const poses={
- ready:{
- box:'48 237 458 564',
- path:'M78 516C32 374 121 252 264 254C423 257 523 394 477 531C517 585 459 621 428 614Q404 638 373 654L375 686Q416 705 416 750C484 762 476 788 274 788C80 788 38 764 130 749Q129 713 175 685L178 648Q145 626 128 605C78 618 41 559 78 516Z M254 677L258 739H290L298 677Z',
- label:'准备训练的黄色能量团'},
- burst:{
- box:'602 129 544 666',
- path:'M636 504C572 331 699 228 828 231Q956 234 1019 339C1043 247 1185 312 1100 396L1090 398Q1073 427 1049 448Q1047 552 958 608Q957 645 932 660C950 747 836 748 851 635L830 635C811 767 674 693 703 593L683 570Q619 568 636 504Z M1007 215L1015 151Q1017 141 1026 144L1050 153Q1061 155 1051 169L1021 221Q1007 229 1007 215Z M1041 237L1081 188Q1088 180 1097 196L1108 210Q1113 216 1103 219L1049 242Q1040 246 1041 237Z',
- label:'跃起的红色能量团'},
- rest:{
- box:'1126 420 566 384',
- path:'M1182 746C1117 688 1152 565 1215 508C1350 376 1560 442 1632 575C1667 650 1650 717 1610 745C1740 765 1689 788 1412 788C1200 790 1055 768 1182 746Z',
- label:'休息中的绿色能量团'},
- sprint:{box:'638 235 389 389',path:'M602 440a222 222 0 1 0 444 0a222 222 0 1 0-444 0',label:'发力头像'},
- relax:{box:'1223 438 327 327',path:'M1140 635a245 245 0 1 0 490 0a245 245 0 1 0-490 0',label:'恢复头像'},
- portrait:{box:'79 269 393 393',path:'M57 463a218 218 0 1 0 436 0a218 218 0 1 0-436 0',label:'能量团头像'}
+// 能量团：黑白线稿角色。圆身子、大眼睛、肚子上一道波浪，波浪以下是「能量」，level 越高涨得越满。
+// 全部是普通 SVG，不依赖图片；海报也直接用同一份图形。
+export const inkColor='#161616',sun='#ffb52b'
+/** 角色背后的手绘色块，340 × 220 */
+export const splash='M52 38C96-4 170 22 226 14 296 6 338 62 322 116 312 176 246 214 170 206 104 218 34 198 20 134 10 96 20 66 52 38Z'
+type P=[number,number]
+export type Mood='look'|'cheer'|'sleep'|'tired'|'push'|'calm'
+const line={fill:'none',stroke:inkColor,strokeWidth:4.6,strokeLinecap:'round' as const,strokeLinejoin:'round' as const}
+const solid={...line,fill:'#fff'}
+
+const at=(p:P[])=>p.length===3?`M${p[0]}Q${p[1]} ${p[2]}`:'M'+p.join('L')
+/** 手脚：同一条线画两遍，外黑内白，就成了有描边的管子。三个点会弯成弧线。 */
+export const Limb=({p,w=15}:{p:P[],w?:number})=><><path d={at(p)} {...line} strokeWidth={w}/><path d={at(p)} {...line} stroke="#fff" strokeWidth={w-8.6}/></>
+export const Shoe=({x,y,r=0,flip=false}:{x:number,y:number,r?:number,flip?:boolean})=><g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip?-1:1} 1)`}><path {...solid} d="M-11 6C-14-4-9-12 0-11 5-10 6-5 13-4 21-3 24 1 23 7Z"/><path {...line} strokeWidth={7} d="M-10 7H22"/><path {...line} strokeWidth={3} d="M3-6 7-9M9-3l3-4"/></g>
+
+function Face({mood}:{mood:Mood}){
+ const cheeks=<path {...line} stroke={sun} strokeWidth={5.5} d="M-43 14l8 1M38 17l8 1"/>
+ if(mood==='sleep')return <>{cheeks}<path {...line} d="M-33-2q10 9 21 0M13 0q10 9 21 0"/><path {...solid} strokeWidth={3.8} d="M-2 14q5-4 8 1 1 7-4 7-6-1-4-8Z"/></>
+ if(mood==='push')return <>{cheeks}<path {...line} strokeWidth={5.4} d="M-33-14l17 8-17 9M35-13 18-5l17 9"/><path {...line} d="M-9 21q5-7 10 0t10 0"/></>
+ if(mood==='calm')return <>{cheeks}<path {...line} strokeWidth={5} d="M-33 1q9-11 20 0M14 2q10-11 20 0"/><path {...line} d="M-6 12q7 8 14 0"/></>
+ if(mood==='tired')return <>{cheeks}<path {...solid} d="M-36-9H-8Q-8 9-22 9T-36-9ZM11-8H39Q39 10 25 10T11-8Z"/><path fill={inkColor} d="M-23-7h11q0 9-6 9t-5-9ZM24-6h11q0 9-6 9t-5-9Z"/><path {...line} d="M-9 17q10-5 19 0"/><path {...line} strokeWidth={3.8} fill={sun} d="M-3 17v7q5 7 10 0v-7Z"/></>
+ return <>{cheeks}<g className="eyes"><circle {...solid} cx={-22} cy={-7} r={16.5}/>{mood==='cheer'?<path {...line} strokeWidth={5.4} d="M13-1q10-13 24-3"/>:<circle {...solid} cx={23} cy={-4} r={15.5}/>}
+   <circle fill={inkColor} cx={-16} cy={-12} r={8.6}/><circle fill="#fff" cx={-13} cy={-15} r={2.6}/>{mood==='look'&&<><circle fill={inkColor} cx={29} cy={-9} r={8.2}/><circle fill="#fff" cx={32} cy={-12} r={2.5}/></>}</g>
+  {mood==='cheer'?<><path fill={inkColor} {...{stroke:inkColor}} strokeWidth={4} strokeLinejoin="round" d="M-8 13q9 3 19-2 1 21-9 21-9 0-10-19Z"/><path fill={sun} d="M-2 26q4-5 9-2 0 6-5 6-3 0-4-4Z"/></>:<path {...line} d="M-6 15q5 7 12 1"/>}</>
 }
-export function Energy({pose='ready',className=''}:{pose?:keyof typeof poses,className?:string}){
- const id='energy'+useId().replace(/:/g,'')
- const sprite=poses[pose]
- return <svg className={'energy '+className} viewBox={sprite.box} role="img" aria-label={sprite.label}>
- <defs><clipPath id={id}><path d={sprite.path}/></clipPath></defs>
- <image width="1774" height="887" href="/energy.webp" clipPath={'url(#'+id+')'}/>
- {pose==='ready'&&<g className="eyesClosed" fill="#ffb72c">
-  <ellipse cx="232" cy="370" rx="68" ry="76" transform="rotate(16 232 370)"/>
-  <ellipse cx="382" cy="400" rx="65" ry="74" transform="rotate(12 382 400)"/>
-  <path d="M194 380q36 -28 72 8M347 407q37 -28 71 8" stroke="#211405" strokeWidth="12" fill="none" strokeLinecap="round"/>
- </g>}
- </svg>
+const shape='M-59 3C-62-34-34-61 2-60 38-60 62-33 60 4 59 39 33 60-2 60-36 60-57 38-59 3Z'
+/** 身体和脸，以 (x,y) 为中心。w/h 可以压扁或拉长。 */
+export function Ball({x=100,y=92,s=1,r=0,w=1,h=1,mood='look',level=.3}:{x?:number,y?:number,s?:number,r?:number,w?:number,h?:number,mood?:Mood,level?:number}){
+ const id='e'+useId().replace(/:/g,''),top=58-Math.max(.08,Math.min(1,level))*112
+ return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s*w} ${s*h})`}>
+  <clipPath id={id}><path d={shape}/></clipPath>
+  <path d={shape} fill="#fff"/>
+  <g clipPath={`url(#${id})`}><path className="juice" fill={sun} d={`M-150 ${top+7}q22-15 45-3t45-1 45-5 45-2 45-4 45 0V80H-150Z`}/></g>
+  <path d={shape} {...line} strokeWidth={5/s}/>
+  <path {...line} strokeWidth={4} d="M-43-26q6-13 17-20"/>
+  <Face mood={mood}/>
+ </g>
 }
-export function Track(){
- return <svg className="paperTrack" viewBox="0 0 640 230" aria-hidden preserveAspectRatio="none">
- <path fill="#ffab36" d="M170 230C295 144 440 255 648 53V240H170Z"/>
- <path fill="#ffce60" d="M205 230C333 161 485 258 648 85V240H205Z"/>
- <path fill="#ffefcb" d="M249 230C365 176 508 264 648 119V240H249Z"/>
- <path fill="#298064" d="M321 230C403 202 546 255 648 154V240H321Z"/>
- </svg>
+const Shadow=({x=100,y=190,w=52}:{x?:number,y?:number,w?:number})=><ellipse cx={x} cy={y} rx={w} ry={5} fill="#16161618"/>
+
+export const poses={
+ ready:{box:'14 22 172 176',label:'准备好的能量团',level:.34},
+ burst:{box:'6 4 188 194',label:'跳起来庆祝的能量团',level:.95},
+ rest:{box:'14 58 172 128',label:'趴着休息的能量团',level:.14},
+ sprint:{box:'35 27 130 130',label:'能量团头像，开心',level:.8},
+ relax:{box:'35 27 130 130',label:'能量团头像，放松',level:.45},
+ portrait:{box:'35 27 130 130',label:'能量团头像',level:.08}
 }
-export function Twinkle(){
- return <svg viewBox="0 0 42 48" aria-hidden className="twinkle"><path d="M20 2Q21 20 40 23Q21 26 20 46Q18 26 2 23Q17 20 20 2Z" stroke="#2d211a" strokeWidth="2.6" strokeLinejoin="round" fill="#ffda62"/></svg>
+const bodies:Record<keyof typeof poses,(level:number)=>ReactNode>={
+ ready:l=><><Shadow/><Limb p={[[80,140],[78,176]]}/><Limb p={[[120,140],[122,176]]}/><Shoe x={76} y={182} flip/><Shoe x={124} y={182}/><Limb p={[[46,106],[24,116],[34,138]]}/><Limb p={[[154,106],[176,116],[166,138]]}/><Ball level={l}/></>,
+ burst:l=><><Shadow w={40}/><Limb p={[[78,134],[62,150],[44,146]]}/><Limb p={[[118,138],[134,150],[128,170]]}/><Shoe x={38} y={148} r={62} flip/><Shoe x={130} y={174} r={-14}/><Limb p={[[48,90],[24,82],[22,58]]}/><Limb p={[[150,82],[178,72],[172,40]]}/><Ball y={90} r={-6} mood="cheer" level={l}/><path {...line} stroke={sun} strokeWidth={6} d="M156 22l-6-11M173 18l2-13M188 27l9-8"/></>,
+ rest:l=><><Shadow y={181} w={76}/><Ball y={126} w={1.24} h={.9} mood="tired" level={l}/><Limb p={[[52,166],[48,176]]} w={22}/><Limb p={[[146,166],[150,176]]} w={22}/></>,
+ sprint:l=><Ball mood="cheer" level={l}/>,relax:l=><Ball mood="calm" level={l}/>,portrait:l=><Ball level={l}/>
 }
+export function Energy({pose='ready',className='',level}:{pose?:keyof typeof poses,className?:string,level?:number}){
+ const x=poses[pose]
+ return <svg className={'energy '+className} viewBox={x.box} role="img" aria-label={x.label}>{bodies[pose](level??x.level)}</svg>
+}
+export const Twinkle=({style}:{style?:CSSProperties})=><svg viewBox="0 0 42 48" aria-hidden className="twinkle" style={style}><path d="M20 3Q21 20 39 23 22 26 20 45 18 26 3 23 17 20 20 3Z" stroke={inkColor} strokeWidth="3.4" strokeLinejoin="round" fill={sun}/></svg>
+export {line,solid,Shadow}
