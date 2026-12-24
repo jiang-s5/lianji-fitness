@@ -1,0 +1,7 @@
+/* 样式入口。后面的文件会覆盖前面的，顺序不能改。
+   不要改回在 layout.tsx 里逐个 import：生产构建不保证多个全局样式的先后顺序。 */
+@import './globals.css';
+@import './gym.css';
+@import './gym-pages.css';
+@import './print.css';
+@import './motion.css';

@@ -24,7 +24,7 @@ export function Energy({pose='ready',className=''}:{pose?:keyof typeof poses,cla
  const sprite=poses[pose]
  return <svg className={'energy '+className} viewBox={sprite.box} role="img" aria-label={sprite.label}>
  <defs><clipPath id={id}><path d={sprite.path}/></clipPath></defs>
- <image width="1774" height="887" href="/energy.png" clipPath={'url(#'+id+')'}/>
+ <image width="1774" height="887" href="/energy.webp" clipPath={'url(#'+id+')'}/>
  {pose==='ready'&&<g className="eyesClosed" fill="#ffb72c">
   <ellipse cx="232" cy="370" rx="68" ry="76" transform="rotate(16 232 370)"/>
   <ellipse cx="382" cy="400" rx="65" ry="74" transform="rotate(12 382 400)"/>

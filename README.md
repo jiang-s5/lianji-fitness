@@ -37,10 +37,10 @@ npm run dev
 
 ## 项目结构
 
-- `app/` 包含路由、布局和样式，动效集中在 `motion.css`。
+- `app/` 包含路由、布局和样式，动效集中在 `motion.css`，样式的加载顺序由 `styles.css` 决定。
 - `components/fitness/model.ts` 定义训练样例、等级和奖励规则。
 - `components/fitness/` 包含地图、训练、报告、商店和角色互动。
-- `public/energy.png` 是角色原图，`energy.tsx` 负责显示不同姿势。
+- `public/energy.webp` 是页面使用的角色图，由原图 `public/energy.png` 压缩而来；`energy.tsx` 负责显示不同姿势。
 - `scripts/offline.cjs` 在离线打包时用本地路由替代 Next.js 路由。
 
 ## 来源

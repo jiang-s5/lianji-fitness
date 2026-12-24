@@ -44,8 +44,8 @@ async function run(){
  const tw=load('tailwindcss')({config:path.join(basedir,'tailwind.config.ts')})
  const {css}=await load('postcss')([tw]).process(read('app/globals.css'),{from:path.resolve('app/globals.css')})
  const styles=esbuild.transformSync(css+read('app/gym.css')+read('app/gym-pages.css')+read('app/print.css')+read('app/motion.css'),{loader:'css',minify:true}).code
- const energy='data:image/png;base64,'+fs.readFileSync('public/energy.png').toString('base64')
- const js=built.outputFiles[0].text.replaceAll('"/energy.png"','window.energyAsset').replace(/<\/script/gi,'<\\/script')
+ const energy='data:image/webp;base64,'+fs.readFileSync('public/energy.webp').toString('base64')
+ const js=built.outputFiles[0].text.replaceAll('"/energy.webp"','window.energyAsset').replace(/<\/script/gi,'<\\/script')
  const licenses=[read('LICENSE')]
  const pkgs=new Set(Object.keys(built.metafile.inputs).map(s=>s.match(/node_modules\/((?:@[^/]+\/)?[^/]+)/)?.[1]).filter(Boolean))
  for(const pkg of pkgs){

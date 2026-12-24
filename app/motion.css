@@ -15,13 +15,15 @@ body:after{opacity:.045}
 .topTitle h1,.boxTitle h3,.workHeader,.callout h2{-webkit-text-stroke:0;letter-spacing:0}
 .topTitle h1{font-size:25px}
 .boxTitle h3{font-size:18px}
-.demoTag{background:#f4f0e9;border:0;color:#81776a;font-weight:500}
+.demoTag{background:#f4f0e9;border:0;color:#6d6458;font-weight:500}
 .planLink,.secondaryBtn,.goal button,.history a{background:#fffefa;border:1px solid #e6dfd4;box-shadow:none;color:#514738}
 .planLink{padding:8px 12px}
-.primary,.workActions .primary,.heroButton{background:#f2532d;color:#fffefa;border:0;box-shadow:0 3px #ce3c19}
-.primary:hover,.heroButton:hover{background:#ed4b24;filter:none}
-.heroButton:active,.primary:active{transform:translateY(2px);box-shadow:0 1px #ce3c19}
+.primary,.workActions .primary,.heroButton{background:#d1421b;color:#fffefa;border:0;box-shadow:0 3px #a93211}
+.primary:disabled,.primary:disabled:hover{background:#eee9df;color:#6f675b;box-shadow:none;transform:none}
+.primary:not(:disabled):hover,.heroButton:hover{background:#c23a15;filter:none}
+.heroButton:active,.primary:active{transform:translateY(2px);box-shadow:0 1px #a93211}
 .days{margin-bottom:2px}
+.days b{color:#6b6152}
 .days .hit b{background:#d7eed6;color:#246444;border:none;box-shadow:none}
 .days .today b{box-shadow:inset 0 0 0 1.5px #e97652;background:transparent}
 .recapBody{margin:17px 0 0}
@@ -29,6 +31,9 @@ body:after{opacity:.045}
 .recapBody p{font-size:13px}
 .recapLink{background:none;color:#cd441f;justify-content:flex-start;box-shadow:none;border:none;padding:0;gap:2px;font-size:14px}
 .recapBody .figurePair svg{height:100px}
+.recapBody .recapLink svg{height:16px}
+.agenda .isNext{color:#c23a15}
+.agenda .isLocked{color:var(--gray)}
 .stack{gap:16px}
 .gauge,.scanner .gauge{border:0;background:#efece5}
 .gauge{height:9px}
@@ -72,7 +77,7 @@ body:after{opacity:.045}
 .stopText{font-size:15px;left:calc(100% + 17px)}
 .reverse .stopText{right:calc(100% + 17px)}
 .won .stopText{color:#594b37}
-.later .stopText{color:#938b80}
+.later .stopText{color:#766e63}
 .now .stopText,.now.reverse .stopText{font-size:17px;color:#d24019}
 .now .stopText{left:calc(100% + 25px)}
 .now.reverse .stopText{left:auto;right:calc(100% + 25px)}
@@ -102,7 +107,7 @@ body:after{opacity:.045}
 .paperPop.widePop i{width:10px;height:14px}
 .result{overflow:visible}
 .sessionView{overflow:hidden}
-.plusOne{position:absolute;right:4%;top:32%;font-weight:800;font-size:15px;color:#b03e19;opacity:0}
+.plusOne{position:absolute;right:4%;top:62%;font-weight:800;font-size:15px;color:#8f2c0d;opacity:0}
 @media(prefers-reduced-motion:no-preference){
  .mainArea{animation:arrive .24s ease-out}
  .heroSprite{animation:hello .68s cubic-bezier(.25,.8,.35,1)}
@@ -193,7 +198,7 @@ body:after{opacity:.045}
  .playful.trailBurst{right:3%;width:18%;top:18%}
  .playful.trailRest{left:3%;width:19%;top:55%}
  .quip,.miniCall{font-size:11px}
- .plusOne{right:3%;font-size:12px}
+ .plusOne{font-size:12px}
  .scanner:not(.paused) .energy{right:10%}
 }
 @media(max-width:365px){
@@ -206,3 +211,26 @@ body:after{opacity:.045}
  .playful.trailRest{left:1%}
  .now .stopText{left:calc(100% + 19px)}.now.reverse .stopText{right:calc(100% + 19px);left:auto}
 }
+
+/* 读取本地存档期间隐藏默认进度；脚本加载失败时 3 秒后仍会显示。 */
+html[data-restoring] .fitnessShell{animation:revealFallback 0s 3s both!important}
+@keyframes revealFallback{from{visibility:hidden}to{visibility:visible}}
+
+/* 手机：点击区域不小于 44px；本周与最近训练卡片只留在地图页；训练操作固定在底部。 */
+@media(max-width:800px){
+ .stack.wideOnly{display:none}
+ .stats a,.mobileAvatar{min-height:44px}
+ .topTitle .text-link,.chapter a{min-height:44px;padding-left:12px}
+ .planLink,.heroButton,.item button,.taskItem .boxTitle>:last-child{min-height:44px}
+ .chapter{margin-top:14px;margin-bottom:0}
+ .callout a,.workHeader button{display:grid;place-items:center;width:44px;height:44px;flex:none}
+ .workHeader button{margin-left:-10px}
+ .sessionView{align-items:flex-start}
+ .workActions{position:sticky;bottom:0;z-index:5;margin:0 -14px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 14px)}
+ .sessionView{padding-bottom:0;overflow:clip}
+ .workout.result{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+
+/* 弹窗沿用暖色，不用默认的冷灰。 */
+div[data-state=open].fixed.inset-0{background:#2a1d108c}
+.fitness-modal>p{color:var(--gray)}

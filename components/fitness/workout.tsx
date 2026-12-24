@@ -76,4 +76,4 @@ function ReportView(){
  <div className="box movements"><div className="boxTitle"><h3>动作明细</h3><span className="text-link"><ScanLine size={16}/>AI 模拟记录</span></div>
  <MoveList s={s}/></div></>
 }
-export function Reports(){return <Suspense fallback={<p>读取训练记录…</p>}><ReportView/></Suspense>}
+export function Reports(){return <Suspense fallback={<><SectionHead title="训练报告"/><p className="muted" role="status">读取训练记录…</p></>}><ReportView/></Suspense>}

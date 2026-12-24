@@ -69,7 +69,7 @@ export function Schedule(){
  {week.map((d,k)=>{
   const i=plan.findIndex(s=>s.day===k),s=plan[i]
   return <button className="agenda" key={k} disabled={!s} onClick={()=>show(i)}><span>周{d}</span><b>{s?s.name:'休息日'}</b>
-  {s&&<><small>{s.minutes} 分钟</small><strong>{i<p.done?'已完成':i===p.done?'待训练':'待解锁'}</strong><ChevronRight size={16}/></>}</button>
+  {s&&<><small>{s.minutes} 分钟</small><strong className={i<p.done?'isDone':i===p.done?'isNext':'isLocked'}>{i<p.done?'已完成':i===p.done?'待训练':'待解锁'}</strong><ChevronRight size={16}/></>}</button>
  })}
  </div>{preview!==null&&<Preview index={preview} close={()=>show(null)}/>}</>
 }

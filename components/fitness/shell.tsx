@@ -103,6 +103,7 @@ export function Shell({children}:{children:ReactNode}){
   }catch{}
   setReady(true)
  },[])
+ useEffect(()=>{if(ready)delete document.documentElement.dataset.restoring},[ready])
  useEffect(()=>{if(ready)try{localStorage.setItem(storageKey,JSON.stringify(p))}catch{}},[p,ready])
  const [unlock,flash]=useState(-1)
  useEffect(()=>{
@@ -122,7 +123,7 @@ export function Shell({children}:{children:ReactNode}){
  <div className="gymGrid">
  <Stats open={open}/>
  <main className="mainArea" key={path}>{children}</main>
- <aside className="stack">
+ <aside className={'stack'+(path==='/learn'?'':' wideOnly')}>
  {path!=='/courses'&&<Week/>}
  {path!=='/reports'&&<Recap/>}
  </aside>
