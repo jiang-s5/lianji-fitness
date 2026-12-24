@@ -1,0 +1,191 @@
+/* 训练过程、报告与奖励 */
+.fitness-modal{width:min(440px,92vw);max-height:90dvh;overflow:auto;border-radius:23px;padding:26px;gap:16px}
+.fitness-modal h2{font-size:22px;font-weight:800}
+.fitness-modal .text-link{justify-self:center;color:#738390;padding:6px}
+div[data-state=open].fixed.inset-0{background:#102d37a1;backdrop-filter:blur(3px)}
+.profileLevel,.workHeader,.moveList>div,.rankRow,.agenda,.callout,.exercise{display:flex;align-items:center;gap:12px}
+.inputName{font-weight:600;font-size:14px}
+.inputName input{display:block;border-radius:12px;padding:10px 14px;border:2px solid var(--line);margin-top:6px;width:100%}
+.profileLevel span{margin-left:auto;color:var(--green);font-weight:700}
+.moveList>div{border-bottom:1px solid var(--line);padding:14px 0;gap:9px;font-size:13px;color:#748391}
+.moveList>div:last-child{border:0}
+.moveList b{font-size:14px;color:var(--ink);margin-right:auto}
+.moveList span:last-child{text-align:right;min-width:82px}
+.num{background:#f0f5f8;color:#648092;border-radius:9px;min-width:26px;line-height:26px;text-align:center;font-weight:700}
+.schedule,.details,.muscleBox,.taskItem,.callout{margin-bottom:20px}
+.goal,.history,.rewards,.workActions{display:flex;gap:12px}
+.goal{margin:18px 0}
+.goal button,.history a{padding:9px 4px;flex:1;font-size:14px}
+.agenda{width:100%;padding:18px 0;border-top:1px solid var(--line);text-align:left;font-size:15px}
+.agenda span,.agenda small,.agenda:disabled,.agenda svg{color:#8b9aaa}
+.agenda b{flex:1}
+.agenda strong{color:var(--green);font-size:13px}
+.schedule .boxTitle{margin-bottom:12px}
+.history{margin:2px 0 16px;padding-bottom:6px;overflow-x:auto}
+.history a{flex:none;width:110px;flex-direction:column;gap:2px}
+.history small{font-weight:500}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0;text-align:center}
+.numbers div+div{border-left:1px solid var(--line)}
+.numbers b{display:block;font-size:25px}
+.numbers span{color:#84929f;font-size:13px}
+.feedback{background:#effbf5;padding:16px 17px;display:flex;align-items:center;gap:16px;border-radius:18px;text-align:left}
+.feedback img{width:70px}
+.feedback b{color:#049c5b;font-size:14px}
+.feedback p{color:#485b61;font-size:14px;line-height:1.75;margin-top:4px}
+.hitLegend{color:#da6743;font-size:13px}
+.hitLegend:before{content:"";width:9px;height:9px;background:#ff8054;border-radius:3px;margin-right:5px;display:inline-block}
+.muscleContent{display:flex;align-items:center;justify-content:space-around;gap:24px;padding:20px 0}
+.muscleContent .figurePair{width:45%}
+.muscleContent svg{height:auto;width:47%;max-width:104px}
+.muscleLevels{flex:1}
+.muscleLevels>div{display:flex;align-items:center;gap:10px;color:#768491;font-size:13px;padding:6px 0}
+.muscleLevels .trained{color:#de6541}
+.muscleLevels .trained .gauge div{background:#ff8054}
+.muscleLevels .gauge{height:8px}
+.movements .boxTitle{margin-bottom:8px}
+.callout{border-radius:20px;padding:23px 24px;gap:18px;background:#e8fbf1;color:#008956}
+.callout h2{font-size:22px;font-weight:800}
+.callout p{font-size:14px;margin-top:4px}
+.callout a,.taskItem .boxTitle>:last-child{margin-left:auto}
+.callout.gold{background:#fff5dd;color:#b16d0f}
+.callout.ice{background:#e7f6ff;color:#1181ce}
+.taskItem .boxTitle{gap:16px}
+.taskItem .miniTrack{margin-top:22px}
+.taskItem h3{font-size:17px}
+.taskItem .miniTrack b{font-size:14px}
+.prize{color:#159df1;font-size:14px;margin-top:6px}
+.rankRow{padding:13px 11px;border-bottom:1px solid var(--line)}
+.rankRow:last-child{border:none}
+.rankRow strong{width:25px;text-align:center;color:#8e9aa6;font-size:18px}
+.rankRow:nth-child(1) strong{color:#f5a300}
+.rankRow:nth-child(2) strong{color:#7e99b4}
+.rankRow:nth-child(3) strong{color:#c07740}
+.rankRow .initial,.rankRow .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#556677}
+.rankRow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.rankRow>span:last-child{font-weight:650;color:#667784;font-size:14px}
+.rankRow.mine{background:var(--mint);color:var(--deep);border-radius:14px}
+.merch{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.item{display:grid;justify-items:center;gap:12px;padding:25px 12px}
+.item button{width:90%}
+.item .prize{margin:0}
+.frame{width:104px;height:104px;border-width:7px;margin-bottom:5px}
+.sessionView{background:#f7fbf9;min-height:100dvh;padding:28px 18px 64px;display:flex;align-items:center;justify-content:center}
+.workout{width:min(100%,540px);text-align:center;animation:pop .3s ease-out}
+.workHeader{font-size:20px;font-weight:750;justify-content:space-between;margin-bottom:20px}
+.workHeader span,.scanStatus{font-size:14px;color:#08a662;display:flex;align-items:center;justify-content:center;gap:8px}
+.workHeader button{color:var(--gray)}
+.scanner{border-radius:24px;background:#123d33;color:white;padding:25px;margin-bottom:16px;position:relative;overflow:hidden}
+.scanStatus{color:#7df3b3;font-weight:700}
+.scanStatus i{width:9px;height:9px;background:currentColor;border-radius:50%;animation:blink 1.4s linear infinite}
+.scanner b{font-size:48px;line-height:1.35;font-variant-numeric:tabular-nums}
+.scanner p{font-size:14px;color:#b2d7c7}
+.scanner .gauge{margin-top:16px;background:#2d584f;height:8px}
+.scanner .gauge>div{background:#64f6ad}
+.exercises{padding:10px}
+.exercise{padding:10px 14px;text-align:left;border-radius:14px;color:#8d9aa5;font-size:15px}
+.exercise small{display:block;margin-top:2px}
+.exercise strong{margin-left:auto;font-size:14px}
+.exercise i{width:32px;height:32px;border-radius:50%;background:#f1f5f7;display:grid;place-items:center}
+.exercise.doing,.exercise.finished i{background:var(--mint);color:#048a51}
+.exercise.doing i{background:var(--green);color:white}
+.exercise.finished{color:#465f55}
+.workActions .primary{flex:2}
+.workActions .secondaryBtn{flex:1}
+.hint{margin:16px 0 20px}
+.victory{position:relative;margin:0 auto 18px;width:150px}
+.victory svg{position:absolute;bottom:0;right:-32px;transform:rotate(12deg)}
+.result h1{font-weight:850;font-size:28px;color:var(--green)}
+.result>p{color:#647885;margin-top:6px;font-size:15px}
+.rewards{margin:22px 0 3px}
+.rewards span{border:2px solid #ffe29b;background:#fff7df;color:#d38a00;display:flex;justify-content:center;align-items:center;gap:5px;flex:1;padding:15px 0;font-weight:800;font-size:17px;border-radius:16px}
+.rewards span+span{background:#eaf8ff;color:#0093ef;border-color:#ace0ff}
+.result .feedback{margin-bottom:6px;background:white;border:2px solid var(--line)}
+.result a{width:100%;margin-top:15px}
+@keyframes blink{50%{opacity:.4}}
+@keyframes pop{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:1500px){:root{--rail:255px}.gymGrid{max-width:calc(1170px + var(--rail));grid-template-columns:minmax(0,1fr) 342px}.hero{height:219px}.trail{--row:124px}}
+@media(max-width:1210px){:root{--rail:202px}.gymGrid{padding-left:calc(var(--rail) + 30px);padding-right:30px;column-gap:30px;grid-template-columns:minmax(0,1fr) 300px}.rail{padding:0 13px}.rail nav a{padding:10px 12px;gap:12px}.box{padding:18px}.exercises{padding:8px}.days b{width:29px;height:29px}}
+@media(max-width:1040px) and (min-width:801px){:root{--rail:86px}.rail{padding:0 10px}.rail nav a{padding:11px;justify-content:center}.brand{margin:25px auto 35px;font-size:0;gap:0}.who{justify-content:center;padding:14px 0}.rail nav span,.who>svg,.who span{display:none}.rail nav a{position:relative}.dot{position:absolute;right:4px;top:4px}.gymGrid{padding-left:calc(var(--rail) + 19px);padding-right:19px;column-gap:20px;grid-template-columns:minmax(0,1fr) 276px}.stack .box{padding:16px}.recapBody svg{height:98px}.days b{width:28px;height:28px}.hero{height:188px}.heroCopy h2{font-size:26px}.heroCopy{left:4%}.heroButton{min-width:133px}.stopText{font-size:15px}.now .stopText{font-size:16px;padding:8px 11px}.muscleContent{gap:12px}.taskItem .boxTitle{gap:8px}.taskItem .boxTitle>:last-child{padding:8px}.taskItem h3{font-size:15px}}
+@media(max-width:800px){
+ :root{--rail:0px}
+ .gymGrid{display:flex;flex-direction:column;max-width:660px;gap:0;padding:0 18px calc(104px + env(safe-area-inset-bottom))}
+ .mainArea,.stats,.stack{width:100%}
+ .mainArea{padding-top:12px}
+ .stack{margin-top:22px}
+ .stats{height:62px;padding:0;border-bottom:1px solid var(--line);justify-content:space-between}
+ .stats a{font-size:16px;gap:4px}.stats a svg{width:23px}
+ .mobileAvatar{display:block}.mobileAvatar .avatar{width:36px;height:36px}
+ .rail{inset:auto 0 0;width:100%;border-top:2px solid var(--line);border-right:0;padding:7px 4px calc(6px + env(safe-area-inset-bottom))}
+ .rail nav{flex-direction:row;gap:1px;justify-content:space-around;width:min(100%,600px);margin:auto}
+ .rail nav a{flex:1;min-width:0;flex-direction:column;gap:4px;position:relative;letter-spacing:0;line-height:16px;padding:4px 0 2px;font-size:11px;border-radius:10px}
+ .rail nav a[aria-current]{border-color:transparent;background:transparent}
+ .rail nav a svg{width:27px;height:27px}
+ .rail nav a:not([aria-current]){color:#83919a}
+ .rail nav a:not([aria-current]) svg{opacity:.84}
+ .rail .dot{position:absolute;top:3px;right:16%}
+ .brand,.who,.reset{display:none}
+ .topTitle{margin-bottom:13px;height:42px}.topTitle h1{font-size:23px}.planLink{font-size:13px;padding:5px 8px}
+ .days b{width:33px;height:33px}.hero{height:185px}
+.now .stopText{font-size:16px}
+}
+@media(max-width:500px){
+ .gymGrid{padding-left:15px;padding-right:15px}
+ .hero{height:168px;border-radius:18px}
+ .heroCopy{left:5%}.heroCopy h2{font-size:23px;margin:4px 0}
+ .heroMeta,.eyebrow{font-size:12px;gap:5px}.heroMeta svg{width:14px;height:14px}
+
+
+ .heroButton{font-size:14px;padding:7px 12px;min-width:122px;margin-top:14px;border-radius:11px}
+ .trail{--row:99px;--coin:65px;--height:54px}
+ .chapter{font-size:14px;margin:27px 0 5px}.chapter span{margin:0 5px}
+
+ .stopText{font-size:14px;left:calc(100% + 14px)}.stopText .stars svg{width:12px}
+ .now .stopText{font-size:14px;padding:7px 9px;left:calc(100% + 25px)}.now.reverse .stopText{right:calc(100% + 25px)}
+ .now:before{inset:-10px;border-width:4px}
+ .now svg{max-width:30px}
+ .box{padding:16px}.days b{width:28px;height:28px}
+ .topTitle{gap:8px}.demoTag{font-size:11px;padding:0 5px}
+ .goal,.history,.merch{gap:9px}
+ .history a{width:93px;padding:6px 0}
+ .taskItem h3,.item h3,.agenda{font-size:14px}.taskItem .boxTitle{gap:9px}.taskItem .boxTitle>:last-child{padding:5px 10px;font-size:13px}
+ .callout{padding:16px;gap:11px}.callout h2{font-size:19px}.callout p{font-size:12px}.callout>svg{width:44px}
+ .item{padding:18px 6px}.item button{font-size:14px;padding:8px 3px}
+ .rankRow{padding:11px 3px;gap:7px;font-size:14px}
+ .feedback{padding:11px;gap:8px}.feedback img{width:52px}.feedback p,.feedback b,.muted{font-size:12px}
+ .muscleContent{gap:12px}.muscleLevels>div{font-size:12px;gap:6px;padding:4px 0}.muscleBox .muted{font-size:11px}
+ .numbers b{font-size:21px}.numbers span,.moveList span,.agenda small{font-size:12px}
+ .moveList>div{gap:6px}.moveList b{font-size:13px}.moveList .num{min-width:19px;line-height:21px}.moveList span:last-child{min-width:73px}
+ .fitness-modal{padding:21px 16px}
+ .workHeader{font-size:17px}.workHeader span{font-size:12px}
+ .sessionView{padding:17px 14px 46px}.scanner{padding:18px}.exercise{padding:9px 8px}
+ .exercises{padding:6px}.hint{font-size:12px}.workActions button{padding:10px 5px}
+ .rewards span{font-size:14px}.rewards svg{width:25px}
+}
+@media(max-width:365px){
+ .topTitle h1{font-size:20px}.planLink{gap:3px}.heroCopy h2{font-size:20px}.days b{width:25px;height:25px}
+ .hero{height:151px}.heroMeta{gap:3px}
+ .moveList .num,.taskItem .boxTitle>svg,.planLink svg:last-child{display:none}
+ .muscleContent{gap:7px}.agenda{gap:6px}.taskItem .boxTitle>:last-child{padding:4px 6px}
+ .stopText{font-size:13px}.now .stopText{padding:5px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Tight layouts keep the athlete and map labels clear of the scenery. */
+@media(max-width:800px){
+ .mobileAvatar{display:flex;align-items:center;gap:7px}
+ .mobileAvatar>b{font-size:20px;color:#07b568;font-weight:900;letter-spacing:-1px;transform:skew(-7deg);-webkit-text-stroke:.7px}
+
+}
+@media(max-width:410px){
+
+
+
+
+ .stats a{font-size:15px}
+ .heroCopy h2{letter-spacing:0}
+}
+@media(max-width:350px){.stats a{font-size:14px;gap:2px}.mobileAvatar>b{font-size:16px}.stats a svg{width:21px}}
+@media(min-width:801px) and (max-width:1040px){
+ .rail nav a{flex-direction:column;gap:4px;padding:8px 0;font-size:12px;line-height:18px}
+ .rail nav span{display:block}
+}
